@@ -248,3 +248,14 @@ configuration. The API, CLI, Admin application, standalone Skills admin page,
 and AWS deployment workflows have been removed. Existing Web routes and
 external API contracts are preserved. Deployment automation must use the root
 `Dockerfile`, `compose.yaml` and new `web` service name.
+
+### Preview the six 3D Labs from a local catalog
+
+Check out the matching open-science-usecases branch on the same computer. In that repository, run `python3 templates/science-tablet/preview.py` with Python 3.11+. The first launch downloads and verifies the Pelican archive. Wait for the local URL, then run the following in this web repository:
+
+~~~sh
+bun install --frozen-lockfile
+NEXT_PUBLIC_STATIC_ASSETS_ORIGIN=http://127.0.0.1:8816 bun run dev
+~~~
+
+In PowerShell set `$env:NEXT_PUBLIC_STATIC_ASSETS_ORIGIN = "http://127.0.0.1:8816"` before `bun run dev`. Open http://localhost:3202/open-science/use-cases and select a 3D Lab, or visit http://localhost:3202/benchmark/open-science for the benchmarks. The lab preview server also offers a standalone gallery at http://127.0.0.1:8816/.
