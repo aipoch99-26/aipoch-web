@@ -47,7 +47,7 @@ describe('navbar', () => {
       'Agent Skills',
       'Benchmark',
       'Blog',
-      'Enterprise',
+      'Team',
       'Pricing'
     ])
     expect(html).toContain('href="/open-science/use-cases"')
