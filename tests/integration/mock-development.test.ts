@@ -1886,6 +1886,7 @@ describe('mock development end to end', () => {
       ['/', 'Local mock release'],
       ['/agent-skills/literature-review', 'Literature Review'],
       ['/blog/release-notes', 'Local research notes'],
+      ['/darwin', 'Darwin-27B is a 27-billion-parameter model'],
       ['/team', 'Manage your team.'],
       ['/pricing', 'Plans and pricing'],
       ['/leaderboard', 'Literature Review'],
@@ -1900,6 +1901,14 @@ describe('mock development end to end', () => {
       expect(response.status).toBe(200)
       const html = await response.text()
       expect(html).toContain(content)
+      if (path === '/team' || path === '/pricing' || path === '/darwin') {
+        expect(html).not.toMatch(/enterprise/i)
+        expect(html).toContain(`href="https://aipoch.com${path}"`)
+      }
+      if (path === '/darwin') {
+        expect(html).not.toContain('id="performance"')
+        expect(html).toContain('Availability &amp; resources')
+      }
       if (path === '/blog/release-notes') {
         expect(html).toContain('dateTime="2026-12-08"')
         expect(html).toContain('"dateModified":"2026-12-08"')
@@ -1922,6 +1931,7 @@ describe('mock development end to end', () => {
     expect(sitemap).toContain('/agent-skills/literature-review</loc>')
     for (const path of [
       '',
+      '/darwin',
       '/team',
       '/pricing',
       '/agent-skills/list',
@@ -1936,6 +1946,7 @@ describe('mock development end to end', () => {
         `<loc>https://aipoch.com${path}</loc>\n<lastmod>2026-12-29T00:00:00.000Z</lastmod>`
       )
     }
+    expect(sitemap).not.toContain('<loc>https://aipoch.com/enterprise</loc>')
     expect(sitemap).not.toContain('<loc>https://aipoch.com/medskillaudit</loc>')
     expect(sitemap).not.toContain('/leaderboard')
     expect(sitemap).not.toContain('/claim/')

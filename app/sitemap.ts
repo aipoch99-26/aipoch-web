@@ -21,6 +21,7 @@ import { fetchOpenScienceDownloadManifest } from '@/service/open-science-downloa
 import { fetchUseCaseSitemapEntries } from '@/service/open-science-use-cases.server'
 import { fetchOpenScienceWikiSitemap } from '@/service/wiki-sitemap'
 
+const DARWIN_PAGE_LAST_MODIFIED = '2026-12-29'
 const TEAM_PAGES_LAST_MODIFIED = '2026-12-29'
 const AGENT_SKILLS_LAST_MODIFIED = '2026-09-11'
 const OPEN_SCIENCE_DOWNLOAD_LAST_MODIFIED = '2026-11-25'
@@ -146,6 +147,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         celestimoPublished ? CELESTIMO_PUBLICATION_DATE : undefined
       ),
       changeFrequency: 'weekly',
+      priority: 0.8
+    }),
+    withReliableLastModified({
+      url: `${SITE_DOMAIN}/darwin`,
+      lastModified: DARWIN_PAGE_LAST_MODIFIED,
+      changeFrequency: 'monthly',
       priority: 0.8
     }),
     ...['/team', '/pricing'].map((path) =>

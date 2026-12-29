@@ -61,6 +61,7 @@ export const hiddenBenchmarkMenu: NavGroup = {
 
 export const navItems: NavItem[] = [
   { type: 'link', label: 'Open-Science', href: '/open-science' },
+  { type: 'link', label: 'Darwin', href: '/darwin' },
   { type: 'link', label: 'Use Cases', href: '/open-science/use-cases' },
   {
     type: 'group',

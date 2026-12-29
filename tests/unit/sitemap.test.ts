@@ -219,7 +219,7 @@ describe('sitemap', () => {
     const { default: sitemap } = await import('../../app/sitemap')
 
     const routes = await sitemap()
-    for (const path of ['/team', '/pricing']) {
+    for (const path of ['/darwin', '/team', '/pricing']) {
       expect(routes.filter(({ url }) => url === `${siteDomain}${path}`)).toEqual([
         {
           url: `${siteDomain}${path}`,
